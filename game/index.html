@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Grid — Lantern War</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>ASHEN GRID</h1>
+        <p>Lantern War &middot; turn-based tactics</p>
+      </div>
+    </div>
+    <div id="chapterBanner">
+      <strong id="chapterTitle">Chapter I — The Drowned Causeway</strong>
+      <span id="objectiveText">Defeat every Ashen raider. Keep Mira alive.</span>
+    </div>
+    <div class="top-actions">
+      <div id="turnPill">PLAYER PHASE · TURN 1</div>
+      <button id="soundBtn" class="ghost-btn" type="button">Sound: On</button>
+      <button id="helpBtn" class="ghost-btn" type="button">How to play</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="boardWrap">
+      <canvas id="board" width="864" height="648" aria-label="Tactics grid"></canvas>
+      <div id="phaseFlash" hidden>PLAYER PHASE</div>
+      <div id="toast" hidden></div>
+      <div id="overlay" hidden>
+        <div class="overlay-card">
+          <p class="eyebrow" id="overlayEyebrow">ASHEN GRID</p>
+          <h2 id="overlayTitle">The lanterns are lit.</h2>
+          <p id="overlayText"></p>
+          <div id="overlayStats"></div>
+          <div id="overlayChoices"></div>
+          <button id="overlayBtn" class="primary-btn" type="button">Begin Chapter I</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="orderPanel">
+        <h2>Turn order</h2>
+        <div id="turnOrder"></div>
+      </section>
+
+      <section class="panel" id="unitPanel">
+        <h2 id="unitName">Select a lantern-bearer</h2>
+        <div id="unitMeta">Click a blue unit, or press Tab to cycle. Blue tiles are moves, red tiles are attack range.</div>
+        <div class="hp-row"><span>HP</span><div class="bar"><i id="hpFill"></i></div><b id="hpText">—</b></div>
+        <div id="statGrid"></div>
+        <div id="abilityRow"></div>
+      </section>
+
+      <section class="panel" id="forecastPanel">
+        <h2>Combat forecast</h2>
+        <div id="forecastBody">Hover or tap an enemy in range to preview damage, hit chance, terrain cover and the counterattack before you commit.</div>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <h2>Battle log</h2>
+        <ol id="battleLog"></ol>
+      </section>
+
+      <div id="controls">
+        <button id="waitBtn" class="ghost-btn" type="button">Wait (W)</button>
+        <button id="undoBtn" class="ghost-btn" type="button">Undo move</button>
+        <button id="endTurnBtn" class="primary-btn" type="button">End turn ⏎</button>
+      </div>
+      <p id="keysHint">Mouse: select · move · attack &nbsp;|&nbsp; Arrows + Enter: cursor &nbsp;|&nbsp; Tab: next unit &nbsp;|&nbsp; 1–3: abilities &nbsp;|&nbsp; Esc: cancel</p>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
